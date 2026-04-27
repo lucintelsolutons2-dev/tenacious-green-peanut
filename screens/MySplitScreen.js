@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
-import { getSplit, removeFromSplit } from '../utils/storage';
+import { getSplit, removeFromSplit, clearSplit } from '../utils/storage';
 import { DAYS } from '../data/exercises';
 
 const C = {
@@ -35,6 +35,16 @@ export default function MySplitScreen({ navigation }) {
       {
         text: 'Remove', style: 'destructive',
         onPress: async () => setSplit(await removeFromSplit(id)),
+      },
+    ]);
+  };
+
+  const handleClearAll = () => {
+    Alert.alert('Clear All', `Remove all ${split.length} exercises from your split?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Clear All', style: 'destructive',
+        onPress: async () => setSplit(await clearSplit()),
       },
     ]);
   };
@@ -69,8 +79,8 @@ export default function MySplitScreen({ navigation }) {
           </View>
         )}
       </View>
-      <TouchableOpacity onPress={() => handleDelete(item.id, item.exerciseName)} style={{ padding: 6 }}>
-        <Text style={{ fontSize: 18 }}>🗑</Text>
+      <TouchableOpacity onPress={() => handleDelete(item.id, item.exerciseName)} style={s.deleteBtn}>
+        <Text style={s.deleteBtnTxt}>✕</Text>
       </TouchableOpacity>
     </View>
   );
@@ -82,9 +92,16 @@ export default function MySplitScreen({ navigation }) {
           <Text style={s.back}>←</Text>
         </TouchableOpacity>
         <Text style={s.title}>My Split</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('ExerciseList')}>
-          <Text style={s.addLink}>+ Add</Text>
-        </TouchableOpacity>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {split.length > 0 && (
+            <TouchableOpacity onPress={handleClearAll} style={{ marginRight: 14 }}>
+              <Text style={s.clearLink}>Clear All</Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={() => navigation.navigate('ExerciseList')}>
+            <Text style={s.addLink}>+ Add</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={s.statsCard}>
@@ -172,6 +189,13 @@ const s = StyleSheet.create({
   back: { fontSize: 26, color: C.accent, fontWeight: 'bold' },
   title: { fontSize: 20, fontWeight: 'bold', color: C.text },
   addLink: { fontSize: 15, color: C.accent, fontWeight: '600' },
+  clearLink: { fontSize: 14, color: '#FF4444', fontWeight: '600' },
+  deleteBtn: {
+    width: 32, height: 32, borderRadius: 16,
+    backgroundColor: '#3A1A1A', alignItems: 'center', justifyContent: 'center',
+    marginLeft: 8, borderWidth: 1, borderColor: '#5A2A2A',
+  },
+  deleteBtnTxt: { color: '#FF6666', fontSize: 16, fontWeight: 'bold' },
   statsCard: {
     flexDirection: 'row', backgroundColor: C.card,
     marginHorizontal: 16, marginBottom: 14, borderRadius: 12,

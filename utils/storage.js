@@ -24,6 +24,11 @@ export const removeFromSplit = async (id) => {
   return updated;
 };
 
+export const clearSplit = async () => {
+  await AsyncStorage.removeItem(SPLIT_KEY);
+  return [];
+};
+
 export const getFavourites = async () => {
   try {
     const raw = await AsyncStorage.getItem(FAVS_KEY);
