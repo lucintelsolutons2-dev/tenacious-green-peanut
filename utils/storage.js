@@ -7,7 +7,7 @@ export const getSplit = async () => {
   try {
     const raw = await AsyncStorage.getItem(SPLIT_KEY);
     return raw ? JSON.parse(raw) : [];
-  } catch { return []; }
+  } catch (e) { return []; }
 };
 
 export const addToSplit = async (entry) => {
@@ -28,7 +28,7 @@ export const getFavourites = async () => {
   try {
     const raw = await AsyncStorage.getItem(FAVS_KEY);
     return raw ? JSON.parse(raw) : [];
-  } catch { return []; }
+  } catch (e) { return []; }
 };
 
 export const toggleFavourite = async (exerciseId) => {

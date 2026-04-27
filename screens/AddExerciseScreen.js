@@ -92,8 +92,8 @@ export default function AddExerciseScreen({ navigation, route }) {
             { label: 'Sets',        val: sets,   set: setSets,     ph: '4' },
             { label: 'Reps',        val: reps,   set: setReps,     ph: '8' },
             { label: 'Weight (kg)', val: weight, set: setWeight,   ph: '—' },
-          ].map(({ label, val, set, ph }) => (
-            <View key={label} style={{ flex: 1, marginRight: 12 }}>
+          ].map(({ label, val, set, ph }, i, arr) => (
+            <View key={label} style={{ flex: 1, marginRight: i < arr.length - 1 ? 12 : 0 }}>
               <Text style={s.label}>{label}</Text>
               <TextInput
                 style={s.numInput}

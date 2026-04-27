@@ -123,29 +123,31 @@ export default function MySplitScreen({ navigation }) {
         </TouchableOpacity>
       )}
 
-      {split.length === 0 ? (
-        <View style={s.empty}>
-          <Text style={{ fontSize: 52, marginBottom: 12 }}>📋</Text>
-          <Text style={s.emptyTitle}>No exercises yet</Text>
-          <Text style={s.emptyText}>Browse the library and add exercises to your split</Text>
-          <TouchableOpacity style={s.emptyBtn} onPress={() => navigation.navigate('ExerciseList')}>
-            <Text style={s.emptyBtnTxt}>Browse Exercises</Text>
-          </TouchableOpacity>
-        </View>
-      ) : shown.length === 0 ? (
-        <View style={s.empty}>
-          <Text style={{ fontSize: 52, marginBottom: 12 }}>🗓</Text>
-          <Text style={s.emptyTitle}>Rest day</Text>
-          <Text style={s.emptyText}>No exercises planned for {activeDay}</Text>
-        </View>
-      ) : (
-        <FlatList
-          data={shown}
-          keyExtractor={item => item.id}
-          renderItem={renderItem}
-          contentContainerStyle={{ padding: 16 }}
-        />
-      )}
+      <View style={{ flex: 1 }}>
+        {split.length === 0 ? (
+          <View style={s.empty}>
+            <Text style={{ fontSize: 52, marginBottom: 12 }}>📋</Text>
+            <Text style={s.emptyTitle}>No exercises yet</Text>
+            <Text style={s.emptyText}>Browse the library and add exercises to your split</Text>
+            <TouchableOpacity style={s.emptyBtn} onPress={() => navigation.navigate('ExerciseList')}>
+              <Text style={s.emptyBtnTxt}>Browse Exercises</Text>
+            </TouchableOpacity>
+          </View>
+        ) : shown.length === 0 ? (
+          <View style={s.empty}>
+            <Text style={{ fontSize: 52, marginBottom: 12 }}>🗓</Text>
+            <Text style={s.emptyTitle}>Rest day</Text>
+            <Text style={s.emptyText}>No exercises planned for {activeDay}</Text>
+          </View>
+        ) : (
+          <FlatList
+            data={shown}
+            keyExtractor={item => item.id}
+            renderItem={renderItem}
+            contentContainerStyle={{ padding: 16 }}
+          />
+        )}
+      </View>
     </SafeAreaView>
   );
 }

@@ -48,7 +48,7 @@ export default function TrackWorkoutScreen({ navigation, route }) {
         {pct === 1 ? '🎉 All sets done!' : `${Math.round(pct * 100)}% complete`}
       </Text>
 
-      <ScrollView contentContainerStyle={{ padding: 16 }}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16 }}>
         {exercises.map(ex => {
           const sets    = completed[ex.id];
           const allDone = sets.every(Boolean);
