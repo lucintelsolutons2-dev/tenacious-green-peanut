@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity,
-  FlatList, Alert, ScrollView,
+  FlatList, Alert, ScrollView, RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
@@ -16,10 +16,18 @@ const C = {
 export default function MySplitScreen({ navigation }) {
   const [split, setSplit]         = useState([]);
   const [activeDay, setActiveDay] = useState('All');
+  const [refreshing, setRefreshing] = useState(false);
 
   useFocusEffect(useCallback(() => {
     getSplit().then(setSplit);
   }, []));
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    const data = await getSplit();
+    setSplit(data);
+    setRefreshing(false);
+  };
 
   const handleDelete = (id, name) => {
     Alert.alert('Remove Exercise', `Remove ${name}?`, [
@@ -145,6 +153,9 @@ export default function MySplitScreen({ navigation }) {
             keyExtractor={item => item.id}
             renderItem={renderItem}
             contentContainerStyle={{ padding: 16 }}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#FF6B35" colors={['#FF6B35']} />
+            }
           />
         )}
       </View>
