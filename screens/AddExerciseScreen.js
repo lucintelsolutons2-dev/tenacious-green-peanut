@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity,
-  TextInput, ScrollView, Alert,
+  TextInput, ScrollView, Alert, Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DAYS, EQUIPMENT_COLORS } from '../data/exercises';
@@ -23,7 +23,8 @@ export default function AddExerciseScreen({ navigation, route }) {
 
   const handleSave = async () => {
     if (!sets || !reps) {
-      Alert.alert('Missing Info', 'Please enter sets and reps.');
+      if (Platform.OS === 'web') window.alert('Please enter sets and reps.');
+      else Alert.alert('Missing Info', 'Please enter sets and reps.');
       return;
     }
     setSaving(true);
@@ -40,14 +41,7 @@ export default function AddExerciseScreen({ navigation, route }) {
       notes,
     });
     setSaving(false);
-    Alert.alert(
-      '✅ Added!',
-      `${exercise.name} added to ${day}.`,
-      [
-        { text: 'View My Split', onPress: () => navigation.navigate('MySplit') },
-        { text: 'Add More',      onPress: () => navigation.navigate('ExerciseList') },
-      ]
-    );
+    navigation.navigate('MySplit');
   };
 
   return (

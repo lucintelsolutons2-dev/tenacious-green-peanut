@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity,
-  FlatList, Alert, ScrollView, RefreshControl,
+  FlatList, Alert, ScrollView, RefreshControl, Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
@@ -29,24 +29,27 @@ export default function MySplitScreen({ navigation }) {
     setRefreshing(false);
   };
 
+  const confirm = (title, msg, onYes) => {
+    if (Platform.OS === 'web') {
+      if (window.confirm(`${title}\n\n${msg}`)) onYes();
+    } else {
+      Alert.alert(title, msg, [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'OK', style: 'destructive', onPress: onYes },
+      ]);
+    }
+  };
+
   const handleDelete = (id, name) => {
-    Alert.alert('Remove Exercise', `Remove ${name}?`, [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Remove', style: 'destructive',
-        onPress: async () => setSplit(await removeFromSplit(id)),
-      },
-    ]);
+    confirm('Remove Exercise', `Remove ${name}?`, async () => {
+      setSplit(await removeFromSplit(id));
+    });
   };
 
   const handleClearAll = () => {
-    Alert.alert('Clear All', `Remove all ${split.length} exercises from your split?`, [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Clear All', style: 'destructive',
-        onPress: async () => setSplit(await clearSplit()),
-      },
-    ]);
+    confirm('Clear All', `Remove all ${split.length} exercises from your split?`, async () => {
+      setSplit(await clearSplit());
+    });
   };
 
   const days = ['All', ...DAYS];

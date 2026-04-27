@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity,
-  ScrollView, Alert,
+  ScrollView, Alert, Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -87,16 +87,18 @@ export default function TrackWorkoutScreen({ navigation, route }) {
       <View style={s.footer}>
         <TouchableOpacity
           style={[s.finishBtn, pct < 1 && { backgroundColor: '#2A1E18' }]}
-          onPress={() =>
-            Alert.alert(
-              pct === 1 ? '🎉 Workout Complete!' : 'Finish Early?',
-              `${doneSets}/${totalSets} sets completed.`,
-              [
+          onPress={() => {
+            const title = pct === 1 ? '🎉 Workout Complete!' : 'Finish Early?';
+            const msg = `${doneSets}/${totalSets} sets completed.`;
+            if (Platform.OS === 'web') {
+              if (window.confirm(`${title}\n\n${msg}`)) navigation.goBack();
+            } else {
+              Alert.alert(title, msg, [
                 { text: 'Back to Split', onPress: () => navigation.goBack() },
                 { text: 'Keep Going', style: 'cancel' },
-              ]
-            )
-          }
+              ]);
+            }
+          }}
         >
           <Text style={s.finishBtnTxt}>
             {pct === 1 ? '🎉 Finish Workout' : `End Session (${doneSets}/${totalSets} done)`}
