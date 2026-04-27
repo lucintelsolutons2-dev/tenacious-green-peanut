@@ -20,6 +20,7 @@ export default function ExerciseListScreen({ navigation }) {
   const [sortBy, setSortBy]         = useState('Name A–Z');
   const [showSort, setShowSort]     = useState(false);
   const [favourites, setFavourites] = useState([]);
+  const [favsOnly, setFavsOnly]     = useState(false);
 
   useEffect(() => { loadFavs(); }, []);
   useEffect(() => {
@@ -32,6 +33,7 @@ export default function ExerciseListScreen({ navigation }) {
   const handleFav = async (id) => setFavourites(await toggleFavourite(id));
 
   const list = EXERCISES
+    .filter(e => !favsOnly || favourites.includes(e.id))
     .filter(e => muscle === 'All' || e.muscle === muscle)
     .filter(e => e.name.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => {
@@ -108,9 +110,19 @@ export default function ExerciseListScreen({ navigation }) {
 
       <View style={s.sortBar}>
         <Text style={s.countTxt}>{list.length} exercises</Text>
-        <TouchableOpacity style={s.sortBtn} onPress={() => setShowSort(!showSort)}>
-          <Text style={s.sortBtnTxt}>Sort: {sortBy} ▾</Text>
-        </TouchableOpacity>
+        <View style={{ flexDirection: 'row' }}>
+          <TouchableOpacity
+            style={[s.sortBtn, favsOnly && s.sortBtnOn, { marginRight: 8 }]}
+            onPress={() => setFavsOnly(!favsOnly)}
+          >
+            <Text style={[s.sortBtnTxt, favsOnly && { color: '#fff' }]}>
+              {favsOnly ? '⭐ Favs' : '☆ Favs'}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.sortBtn} onPress={() => setShowSort(!showSort)}>
+            <Text style={s.sortBtnTxt}>Sort: {sortBy} ▾</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {showSort && (
@@ -164,6 +176,7 @@ const s = StyleSheet.create({
     backgroundColor: C.card, borderRadius: 8, borderWidth: 1, borderColor: C.border,
   },
   sortBtnTxt: { color: C.text, fontSize: 13 },
+  sortBtnOn: { backgroundColor: C.accent, borderColor: C.accent },
   sortMenu: {
     position: 'absolute', top: 148, right: 16, zIndex: 100,
     backgroundColor: '#1E1E30', borderRadius: 10, borderWidth: 1, borderColor: C.border,

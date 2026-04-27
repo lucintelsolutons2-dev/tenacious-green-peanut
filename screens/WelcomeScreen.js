@@ -9,7 +9,7 @@ const C = {
 
 export default function WelcomeScreen({ navigation }) {
   const features = [
-    { icon: '📋', text: 'Browse 40+ exercises by muscle group' },
+    { icon: '📋', text: 'Browse 40 exercises by muscle group' },
     { icon: '📅', text: 'Build a personalised 7-day split' },
     { icon: '✅', text: 'Track sets live during your workout' },
     { icon: '⭐', text: 'Favourite your go-to exercises' },
